@@ -1,10 +1,10 @@
-# 京东价格监控系统
+# 电商价格监控系统
 
-一个用于监控京东商品价格和库存变动的工具，支持邮件和微信提醒。
+一个用于监控电商平台商品价格和库存变动的工具，支持邮件和微信提醒。
 
 ## 功能特性
 
-- 监控京东商品价格变动
+- 监控电商商品价格变动
 - 库存状态监控
 - 价格历史曲线展示
 - 邮件提醒
@@ -23,9 +23,9 @@
 ## 项目结构
 
 ```
-jd-price-monitor/
+price-monitor/
 ├── app.py              # Flask主应用
-├── crawler.py          # 京东爬虫
+├── crawler.py          # 商品爬虫
 ├── monitor.py          # 监控任务
 ├── config.py           # 配置文件
 ├── models.py           # 数据库模型
@@ -77,14 +77,14 @@ python -c "from models import init_db; init_db()"
 
 ### 4. 添加监控商品
 
-编辑 `config.py` 中的 `PRODUCTS` 列表：
+编辑 `config.py` 中的 `PRODUCTS` 列表，填入商品链接和目标价格：
 
 ```python
 PRODUCTS = [
     {
-        "name": "iPhone 15",
-        "url": "https://item.jd.com/100040149112.html",
-        "target_price": 5999  # 目标价格，低于此价会提醒
+        "name": "商品名称",
+        "url": "https://商品链接",
+        "target_price": 999  # 目标价格，低于此价会提醒
     },
     # 添加更多商品...
 ]
@@ -146,8 +146,8 @@ python app.py
 ## 注意事项
 
 - 爬虫有频率限制，建议监控间隔不少于30分钟
-- 京东页面结构可能变化，需要定期更新爬虫
-- 仅供学习使用，请遵守京东robots协议
+- 不同平台页面结构可能变化，需要定期维护爬虫
+- 仅供学习使用，请遵守目标网站的使用协议
 
 ## License
 
