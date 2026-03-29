@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}商品列表 - 京东价格监控{% endblock %}
+
+{% block content %}
+<div class="products-page">
+    <h2>📦 所有商品</h2>
+    
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product.name }}</h3>
+            <p class="product-url">
+                <a href="{{ product.url }}" target="_blank">查看商品</a>
+            </p>
+            <p class="target-price">目标价格: ¥{{ product.target_price or '未设置' }}</p>
+            <a href="/history/{{ product.id }}" class="btn">查看历史价格</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

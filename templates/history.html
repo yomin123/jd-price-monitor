@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - 价格历史{% endblock %}
+
+{% block content %}
+<div class="history-page">
+    <h2>📈 {{ product.name }} - 价格历史</h2>
+    
+    <div class="chart-container">
+        <canvas id="priceChart"></canvas>
+    </div>
+    
+    <h3>历史记录</h3>
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>时间</th>
+                <th>价格</th>
+                <th>原价</th>
+                <th>库存状态</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in history %}
+            <tr>
+                <td>{{ record.crawled_at }}</td>
+                <td class="price">¥{{ "%.2f"|format(record.price) if record.price else '-' }}</td>
+                <td>¥{{ "%.2f"|format(record.original_price) if record.original_price else '-' }}</td>
+                <td>{{ record.stock_status }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+const historyData = {{ history|tojson }};
+
+const labels = historyData.map(r => r.crawled_at.substring(5, 16));
+const prices = historyData.map(r => r.price);
+
+const ctx = document.getElementById('priceChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: '价格走势',
+            data: prices,
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            title: {
+                display: true,
+                text: '近7天价格走势'
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                ticks: {
+                    callback: function(value) {
+                        return '¥' + value;
+                    }
+                }
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
